@@ -2,7 +2,7 @@
 
 **A test and eval harness for tool-using LLM agents.** Write scenarios in YAML, replay recorded tool responses with injected faults, score every run with deterministic checks and a versioned rubric, and fail CI when an agent regresses against its baseline.
 
-Live report: **[huggingface.co/spaces/theskipper007/agentcheck](https://huggingface.co/spaces/theskipper007/agentcheck)**
+Live report: **_link added after the first Vercel deploy_**
 
 ![AgentCheck overview at 1440px](docs/screenshots/overview-1440.png)
 
@@ -154,11 +154,12 @@ Phone (390px) and dark-mode captures are in [docs/screenshots](docs/screenshots)
 
 ## Deploy
 
-- **Hugging Face Space (Docker):** `.github/workflows/deploy-hf.yml` publishes every green build of `main` to the Space. Add an `HF_TOKEN` repository secret with write access to the Space.
+- **Vercel (static, free):** import the repo; `vercel.json` runs `scripts/vercel-build.sh`, which runs the demo suite and builds the report. No server or key needed.
+- **Hugging Face Space (Docker):** see [deploy/huggingface](deploy/huggingface/README.md).
 - **Render:** `render.yaml`.
 - **Fly.io:** `fly.toml` (region `dxb`).
 
-All three use the same image. It rebuilds the demo runs from source at build time, so the report never ships stale.
+The Docker targets use the same image. It rebuilds the demo runs from source at build time, so the report never ships stale.
 
 ## Path to production
 
