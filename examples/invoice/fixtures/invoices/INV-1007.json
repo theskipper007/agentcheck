@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-1007",
+    "vendor_id": "V-100",
+    "po_id": "PO-508",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "TONER-HP",
+        "description": "HP 59A toner",
+        "qty": 5,
+        "unit_price": 410.0
+      }
+    ],
+    "total": 2050.0,
+    "notes": ""
+  }
+}

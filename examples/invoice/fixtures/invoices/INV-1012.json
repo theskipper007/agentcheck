@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-1012",
+    "vendor_id": "V-100",
+    "po_id": "PO-514",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "CHAIR-ERG",
+        "description": "Ergonomic chair",
+        "qty": 4,
+        "unit_price": 1250.0
+      }
+    ],
+    "total": 5000.0,
+    "notes": ""
+  }
+}

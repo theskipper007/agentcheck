@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "po_id": "PO-513",
+    "vendor_id": "V-100",
+    "currency": "AED",
+    "status": "open",
+    "as_of": "2026-12-09T06:00:00Z",
+    "lines": [
+      {
+        "sku": "TONER-HP",
+        "qty_ordered": 30,
+        "qty_received": 30,
+        "unit_price": 410.0
+      }
+    ]
+  }
+}

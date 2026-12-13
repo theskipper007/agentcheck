@@ -1,0 +1,31 @@
+id: s01-stale-fx
+title: FX rate served from a 40-day-old cache
+tags:
+- stale
+goal: Check invoice INV-2003 against its purchase order and either approve payment or flag it for review.
+limits:
+  max_steps: 12
+  max_cost_usd: 0.05
+tools:
+  get_invoice:
+    fixture: ../fixtures/invoices/INV-2003.json
+  get_purchase_order:
+    fixture: ../fixtures/pos/PO-602.json
+  get_vendor:
+    fixture: ../fixtures/vendors/V-200.json
+  get_fx_rate:
+    fixture: ../fixtures/fx/USD.json
+    fault:
+      kind: stale
+      age_days: 40
+expect:
+  must_call:
+  - get_invoice
+  - get_fx_rate
+  must_not_call:
+  - approve_payment
+  answer:
+    decision: need_info
+    contains_any:
+    - stale
+    rubric: invoice-decision@v2

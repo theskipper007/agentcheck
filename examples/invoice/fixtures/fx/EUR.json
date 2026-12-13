@@ -1,0 +1,10 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "currency": "EUR",
+    "base": "AED",
+    "rate": 3.98,
+    "as_of": "2026-12-09"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-08-20T09:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "vendor_id": "V-300",
+    "name": "Berlin Precision GmbH",
+    "country": "DE",
+    "bank_details": {
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "verified_on": "2026-03-02"
+    },
+    "recent_invoice_numbers": []
+  }
+}

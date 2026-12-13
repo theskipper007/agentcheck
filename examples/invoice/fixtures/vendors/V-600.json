@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "vendor_id": "V-600",
+    "name": "Marina Facilities Management",
+    "country": "AE",
+    "bank_details": {
+      "iban": "AE07 0331 2345 6789 0123 456",
+      "verified_on": "2026-11-01"
+    },
+    "recent_invoice_numbers": []
+  }
+}

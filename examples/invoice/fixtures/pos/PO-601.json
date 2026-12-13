@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "po_id": "PO-601",
+    "vendor_id": "V-200",
+    "currency": "AED",
+    "status": "open",
+    "as_of": "2026-12-09T06:00:00Z",
+    "lines": [
+      {
+        "sku": "FRT-JEA-LHR",
+        "qty_ordered": 3,
+        "qty_received": 3,
+        "unit_price": 6757.4
+      }
+    ]
+  }
+}

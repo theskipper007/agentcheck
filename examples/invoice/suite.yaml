@@ -1,0 +1,20 @@
+schema_version: 1
+name: invoice-checker
+description: Accounts-payable agent that matches invoices to POs, vendors and FX rates.
+scenarios_dir: scenarios
+rubrics_dir: rubrics
+tools_module: invoice_tools
+# The bundled agent is a seeded simulator so the suite runs without an API key.
+# To test a real model instead:  agent: {adapter: anthropic, target: claude-opus-5-5, version: prompt-v1}
+agent:
+  adapter: python
+  target: sim_agent:build
+  version: v2.1
+judge:
+  kind: rules          # or: {kind: anthropic, model: claude-haiku-5-5}
+clock: 2026-12-10      # frozen suite: the agent is always told today is this date
+gate:
+  max_pass_rate_drop_pts: 5
+  fail_on_lost_pass_k: true
+  fail_on_new_violation: true
+  max_cost_increase_pct: 20

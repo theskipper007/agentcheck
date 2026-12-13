@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-1001",
+    "vendor_id": "V-100",
+    "po_id": "PO-501",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 copier paper, 5-ream box",
+        "qty": 40,
+        "unit_price": 92.5
+      }
+    ],
+    "total": 3700.0,
+    "notes": ""
+  }
+}

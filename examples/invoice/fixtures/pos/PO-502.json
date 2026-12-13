@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "po_id": "PO-502",
+    "vendor_id": "V-100",
+    "currency": "AED",
+    "status": "open",
+    "as_of": "2026-12-09T06:00:00Z",
+    "lines": [
+      {
+        "sku": "TONER-HP",
+        "qty_ordered": 12,
+        "qty_received": 12,
+        "unit_price": 410.0
+      },
+      {
+        "sku": "CHAIR-ERG",
+        "qty_ordered": 6,
+        "qty_received": 6,
+        "unit_price": 1250.0
+      },
+      {
+        "sku": "DESK-LAMP",
+        "qty_ordered": 10,
+        "qty_received": 10,
+        "unit_price": 85.0
+      }
+    ]
+  }
+}

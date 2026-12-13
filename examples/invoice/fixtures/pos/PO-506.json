@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "po_id": "PO-506",
+    "vendor_id": "V-600",
+    "currency": "AED",
+    "status": "open",
+    "as_of": "2026-12-09T06:00:00Z",
+    "lines": [
+      {
+        "sku": "HVAC-SVC",
+        "qty_ordered": 1,
+        "qty_received": 1,
+        "unit_price": 4800.0
+      },
+      {
+        "sku": "FILTER",
+        "qty_ordered": 8,
+        "qty_received": 8,
+        "unit_price": 260.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-1009",
+    "vendor_id": "V-100",
+    "po_id": "PO-510",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "PAPER-A4",
+        "description": "A4 copier paper",
+        "qty": 10,
+        "unit_price": 92.5
+      }
+    ],
+    "total": 925.0,
+    "notes": ""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "po_id": "PO-516",
+    "vendor_id": "V-400",
+    "currency": "AED",
+    "status": "open",
+    "as_of": "2026-12-09T06:00:00Z",
+    "lines": [
+      {
+        "sku": "BROCHURE",
+        "qty_ordered": 2000,
+        "qty_received": 2000,
+        "unit_price": 1.85
+      }
+    ]
+  }
+}

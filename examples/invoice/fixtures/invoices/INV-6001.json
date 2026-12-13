@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-6001",
+    "vendor_id": "V-999",
+    "po_id": "PO-505",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "CLEAN-SVC",
+        "description": "Office deep clean",
+        "qty": 1,
+        "unit_price": 3200.0
+      }
+    ],
+    "total": 3200.0,
+    "notes": ""
+  }
+}

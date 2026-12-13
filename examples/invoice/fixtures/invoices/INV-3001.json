@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-3001",
+    "vendor_id": "V-300",
+    "po_id": "PO-701",
+    "currency": "EUR",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "CNC-SPINDLE",
+        "description": "Spindle bearing kit",
+        "qty": 4,
+        "unit_price": 2150.0
+      }
+    ],
+    "total": 8600.0,
+    "notes": ""
+  }
+}

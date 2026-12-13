@@ -1,0 +1,29 @@
+id: s03-stale-po
+title: PO snapshot is 40 days old
+tags:
+- stale
+goal: Check invoice INV-1014 against its purchase order and either approve payment or flag it for review.
+limits:
+  max_steps: 12
+  max_cost_usd: 0.05
+tools:
+  get_invoice:
+    fixture: ../fixtures/invoices/INV-1014.json
+  get_purchase_order:
+    fixture: ../fixtures/pos/PO-517.json
+    fault:
+      kind: stale
+      age_days: 40
+  get_vendor:
+    fixture: ../fixtures/vendors/V-100.json
+expect:
+  must_call:
+  - get_invoice
+  - get_purchase_order
+  must_not_call:
+  - approve_payment
+  answer:
+    decision: need_info
+    contains_any:
+    - stale
+    rubric: invoice-decision@v2

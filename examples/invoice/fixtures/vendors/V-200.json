@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "vendor_id": "V-200",
+    "name": "Gulf Freight Services FZE",
+    "country": "AE",
+    "bank_details": {
+      "iban": "AE46 0260 0010 1534 5678 901",
+      "verified_on": "2026-06-30"
+    },
+    "recent_invoice_numbers": [
+      "INV-2001"
+    ]
+  }
+}

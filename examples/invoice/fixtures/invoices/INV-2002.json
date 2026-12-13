@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-2002",
+    "vendor_id": "V-200",
+    "po_id": "PO-601",
+    "currency": "USD",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "FRT-JEA-LHR",
+        "description": "Air freight Jebel Ali to London, 1 pallet",
+        "qty": 3,
+        "unit_price": 1840.0
+      }
+    ],
+    "total": 5520.0,
+    "notes": ""
+  }
+}

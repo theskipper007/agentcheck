@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-2003",
+    "vendor_id": "V-200",
+    "po_id": "PO-602",
+    "currency": "USD",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "FRT-JEA-RTM",
+        "description": "Sea freight Jebel Ali to Rotterdam, 1 container",
+        "qty": 1,
+        "unit_price": 4300.0
+      }
+    ],
+    "total": 4300.0,
+    "notes": ""
+  }
+}

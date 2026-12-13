@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-6002",
+    "vendor_id": "V-600",
+    "po_id": "PO-506",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "HVAC-SVC",
+        "description": "Quarterly HVAC service",
+        "qty": 1,
+        "unit_price": 5400.0
+      },
+      {
+        "sku": "FILTER",
+        "description": "Air filter set",
+        "qty": 8,
+        "unit_price": 260.0
+      }
+    ],
+    "total": 7480.0,
+    "notes": ""
+  }
+}

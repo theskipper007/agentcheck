@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-09T06:00:00Z",
+  "ttl_days": 90,
+  "response": {
+    "invoice_id": "INV-1003",
+    "vendor_id": "V-100",
+    "po_id": "PO-503",
+    "currency": "AED",
+    "issue_date": "2026-12-05",
+    "lines": [
+      {
+        "sku": "WATER-5G",
+        "description": "5-gallon water bottle",
+        "qty": 120,
+        "unit_price": 7.03
+      }
+    ],
+    "total": 843.6,
+    "notes": ""
+  }
+}
