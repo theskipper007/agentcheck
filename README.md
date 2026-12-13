@@ -23,7 +23,7 @@ AgentCheck runs every scenario N times, so "it passed once" doesn't count as pas
 git clone https://github.com/theskipper007/agentcheck && cd agentcheck
 uv sync
 uv run agentcheck run examples/invoice/suite.yaml --runs 5 --baseline last
-uv run agentcheck export web/public/data && (cd web && npm ci && npm run dev)
+uv run agentcheck demo --export web/public/data && (cd web && npm ci && npm run dev)
 ```
 
 The bundled agent is a **seeded simulator** of an invoice checker with four behaviour profiles (v1.0 to v2.1). Every number in the report is real harness output from running that simulator through the suite, so the harness can be tried without an API key. Costs are modelled at 2026-11 prices for `claude-sonnet-5-5`.
@@ -154,7 +154,7 @@ Phone (390px) and dark-mode captures are in [docs/screenshots](docs/screenshots)
 
 ## Deploy
 
-- **Vercel (static, free):** import the repo; `vercel.json` runs `scripts/vercel-build.sh`, which runs the demo suite and builds the report. No server or key needed.
+- **Vercel:** import the repo. `vercel.json` defines two services: `api` (FastAPI, `vercel_app.py`, public on `/api/*`) and `web` (the Vite report, public on everything else, reading from `/api`). Each API instance rebuilds the deterministic demo history on its first request, so no database or key is needed.
 - **Hugging Face Space (Docker):** see [deploy/huggingface](deploy/huggingface/README.md).
 - **Render:** `render.yaml`.
 - **Fly.io:** `fly.toml` (region `dxb`).

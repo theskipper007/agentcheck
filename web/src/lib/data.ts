@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import type { CompareDetail, RunDetail, ScenarioDetail, SuiteSummary } from "./types";
 
-// The report reads static JSON written by `agentcheck export`, so it can be
-// hosted anywhere. `agentcheck serve` serves the same files.
-const BASE = `${import.meta.env.BASE_URL}data`;
+// By default the report reads static JSON written by `agentcheck export`, so it
+// can be hosted anywhere. Built with VITE_DATA_SOURCE=api, it reads the same
+// payloads from the live API instead (the Vercel deploy does this).
+const FROM_API = import.meta.env.VITE_DATA_SOURCE === "api";
+const BASE = FROM_API ? "/api" : `${import.meta.env.BASE_URL}data`;
 
 export type Load<T> = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; data: T };
 
@@ -41,7 +43,21 @@ function useJSON<T>(path: string | null): Load<T> {
 
 const safe = (s: string) => encodeURIComponent(s);
 
-export const useSuites = () => useJSON<SuiteSummary[]>("suites.json");
-export const useRun = (id: string) => useJSON<RunDetail>(`runs/${safe(id)}.json`);
-export const useScenario = (run: string, sid: string) => useJSON<ScenarioDetail>(`runs/${safe(run)}/${safe(sid)}.json`);
-export const useCompare = (id: string) => useJSON<CompareDetail>(`compare/${safe(id)}.json`);
+const paths = FROM_API
+  ? {
+      suites: () => "suites",
+      run: (id: string) => `runs/${safe(id)}`,
+      scenario: (run: string, sid: string) => `runs/${safe(run)}/scenarios/${safe(sid)}`,
+      compare: (id: string) => `compare?head=${safe(id)}`,
+    }
+  : {
+      suites: () => "suites.json",
+      run: (id: string) => `runs/${safe(id)}.json`,
+      scenario: (run: string, sid: string) => `runs/${safe(run)}/${safe(sid)}.json`,
+      compare: (id: string) => `compare/${safe(id)}.json`,
+    };
+
+export const useSuites = () => useJSON<SuiteSummary[]>(paths.suites());
+export const useRun = (id: string) => useJSON<RunDetail>(paths.run(id));
+export const useScenario = (run: string, sid: string) => useJSON<ScenarioDetail>(paths.scenario(run, sid));
+export const useCompare = (id: string) => useJSON<CompareDetail>(paths.compare(id));

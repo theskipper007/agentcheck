@@ -116,6 +116,22 @@ def check(suite_path: Annotated[Path, typer.Argument(help="Suite YAML file")]) -
     console.print(f"{len(scenarios)} scenarios, {len(seen)} fixtures, {expired} expired")
 
 
+@app.command()
+def demo(
+    suite_path: Annotated[Path, typer.Option("--suite", help="Suite YAML file")] = Path("examples/invoice/suite.yaml"),
+    db: DbOpt = DEFAULT_DB,
+    export_to: Annotated[Path | None, typer.Option("--export", help="Also export the report JSON here")] = None,
+) -> None:
+    """Rebuild the demo history: the bundled invoice agent at v1.0, v1.1, v2.0 and v2.1."""
+    from .demo import build_demo
+    from .export import export_static
+
+    ids = build_demo(db, suite_path)
+    console.print(f"wrote {len(ids)} demo runs to {db}: {', '.join(ids)}")
+    if export_to:
+        console.print(f"wrote {export_static(SQLiteStore(db, read_only=True), export_to)} files to {export_to}")
+
+
 @app.command("runs")
 def list_runs(suite: Annotated[str | None, typer.Option()] = None, db: DbOpt = DEFAULT_DB) -> None:
     """List stored runs, newest first."""

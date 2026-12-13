@@ -45,6 +45,7 @@ async def run_suite(
     only: list[str] | None = None,
     baseline: str | None = "last",
     on_result: Callable[[ResultRow], None] | None = None,
+    run_id: str | None = None,
 ) -> tuple[RunMeta, GateResult]:
     scenarios = load_scenarios(suite)
     if only:
@@ -95,7 +96,7 @@ async def run_suite(
     stats = suite_stats(rows, faulted)
     sc_stats = scenario_stats(rows)
 
-    run_id = f"{started.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
+    run_id = run_id or f"{started.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
     meta = RunMeta(
         id=run_id, suite=suite.name, label=label or suite.agent.version,
         started_at=started.isoformat(), finished_at=datetime.now(UTC).isoformat(),
