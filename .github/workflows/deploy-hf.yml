@@ -1,0 +1,57 @@
+name: deploy-hf
+
+# Publishes the app to the Hugging Face Space after CI passes on main.
+# Needs one repository secret: HF_TOKEN (a Hugging Face token with write access to the Space).
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-hf
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SPACE_ID: theskipper007/agentcheck
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Check the token is set
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: test -n "$HF_TOKEN" || { echo "::error::Add the HF_TOKEN repository secret"; exit 1; }
+      - name: Add the Space header to the README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          header = Path("deploy/huggingface/README.md").read_text().split("---")[1]
+          readme = Path("README.md")
+          readme.write_text(f"---{header}---\n\n" + readme.read_text())
+          PY
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install --quiet "huggingface_hub>=0.30"
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              repo_id=os.environ["SPACE_ID"],
+              repo_type="space",
+              folder_path=".",
+              commit_message=f"Deploy {os.environ.get('GITHUB_SHA', '')[:7]}",
+              ignore_patterns=[".git/*", ".github/*", "docs/screenshots/*"],
+          )
+          print("Deployed to https://huggingface.co/spaces/" + os.environ["SPACE_ID"])
+          PY
