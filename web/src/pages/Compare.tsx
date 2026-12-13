@@ -48,7 +48,7 @@ function DiffRow({ d, runId }: { d: ScenarioDiff; runId: string }) {
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <Badge status={c.status}>{c.label}</Badge>
-          <Link to={`/runs/${runId}/s/${d.scenario_id}`} className="tap font-medium hover:underline underline-offset-4">
+          <Link to={`/demo/runs/${runId}/s/${d.scenario_id}`} className="tap font-medium hover:underline underline-offset-4">
             {d.title}
           </Link>
         </div>
@@ -84,7 +84,7 @@ export function ComparePage() {
           <EmptyState
             title="Nothing to compare yet"
             body="This is the first run of its suite, so it is the baseline. The next run will be compared with it."
-            action={<Link to={`/runs/${runId}`} className="font-medium text-accent hover:underline underline-offset-4">Open this run</Link>}
+            action={<Link to={`/demo/runs/${runId}`} className="font-medium text-accent hover:underline underline-offset-4">Open this run</Link>}
           />
         </Panel>
       );
@@ -97,7 +97,7 @@ export function ComparePage() {
 
   return (
     <div className="space-y-6">
-      <Crumbs items={[{ to: "/", label: "Overview" }, { to: `/runs/${head.id}`, label: `${head.suite} · ${head.agent_version}` }, { label: "Compare" }]} />
+      <Crumbs items={[{ to: "/demo", label: "Overview" }, { to: `/demo/runs/${head.id}`, label: `${head.suite} · ${head.agent_version}` }, { label: "Compare" }]} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">

@@ -68,6 +68,26 @@ Taste Skill is written for marketing landing pages. Several of its checks test l
 
 - **hover (WARN).** The checker still reports that the logo link looks the same when hovered. In a browser it changes background and colour. The checker samples it after a 450ms wait and may be missing the transition. This needs a manual check after deploy.
 
+## Landing page
+
+The site's home page (`/`) is a real landing page, so Taste Skill's landing rules apply to it. The report moved to `/demo`.
+
+Fixed after the first audit:
+
+- **Overflow at 390px.** The page was 539px wide: code blocks and the table pushed their grid columns. Grid columns now shrink, code wraps, and the table drops the cost column on phones.
+- **Contrast.** The table caption and note were moved to the darker ink.
+- **Focus rings faded in.** Transitions now cover colours only.
+- **Footer links under 44px on phones.** Fixed.
+- **Card visuals and nesting.** Each scenario type now shows a real fragment of the data it plants, and the cards are open columns instead of boxes in boxes.
+- **Headings.** Balanced wrapping, so no one-word last lines.
+
+Left as they are, with reasons:
+
+- *section-height, one-section, hero-screen, one-heading.* These ask for every section to be exactly one screen tall. The sections here are sized to their content.
+- *container-edges.* The screenshots include a 15px scrollbar gutter, so the margins read 105px and 120px. In a browser they are equal.
+- *copy-headings, nav-labels.* Headings say what a section shows ("Averages hide the scenario you just broke") rather than naming the product in each one.
+- *section-air.* Table rules are kept because they make the rows readable.
+
 ## Rules the screens follow
 
 - Neutral greys and one accent (teal `#0a7ea4` light, `#38a9c8` dark). Both were checked with a palette validator for contrast and colour-blind separation.

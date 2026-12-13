@@ -2,9 +2,11 @@
 
 **A test and eval harness for tool-using LLM agents.** Write scenarios in YAML, replay recorded tool responses with injected faults, score every run with deterministic checks and a versioned rubric, and fail CI when an agent regresses against its baseline.
 
-Live report: **_link added after the first Vercel deploy_**
+Website and live demo: **[agentcheck-eight.vercel.app](https://agentcheck-eight.vercel.app)** · report at [/demo](https://agentcheck-eight.vercel.app/demo)
 
-![AgentCheck overview at 1440px](docs/screenshots/overview-1440.png)
+![AgentCheck website](docs/screenshots/landing-1440.png)
+
+![AgentCheck report overview](docs/screenshots/overview-1440.png)
 
 ## The problem
 
@@ -154,7 +156,7 @@ Phone (390px) and dark-mode captures are in [docs/screenshots](docs/screenshots)
 
 ## Deploy
 
-- **Vercel:** import the repo. `vercel.json` defines two services: `api` (FastAPI, `vercel_app.py`, public on `/api/*`) and `web` (the Vite report, public on everything else, reading from `/api`). Each API instance rebuilds the deterministic demo history on its first request, so no database or key is needed.
+- **Vercel:** import the repo. `vercel.json` defines two services: `api` (FastAPI, `vercel_app.py`, public on `/api/*`) and `web` (the Vite report, public on everything else, reading from `/api`): the landing page at `/` and the report at `/demo`. Each API instance rebuilds the deterministic demo history on its first request, so no database or key is needed.
 - **Hugging Face Space (Docker):** see [deploy/huggingface](deploy/huggingface/README.md).
 - **Render:** `render.yaml`.
 - **Fly.io:** `fly.toml` (region `dxb`).

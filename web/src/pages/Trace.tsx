@@ -120,7 +120,7 @@ export function TracePage() {
 
   return (
     <div className="space-y-6">
-      <Crumbs items={[{ to: "/", label: "Overview" }, { to: `/runs/${runId}`, label: "Scenarios" }, { label: stats.scenario_id }]} />
+      <Crumbs items={[{ to: "/demo", label: "Overview" }, { to: `/demo/runs/${runId}`, label: "Scenarios" }, { label: stats.scenario_id }]} />
       <div>
         <h1 className="text-xl font-semibold tracking-tight">{stats.title}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-3">
@@ -238,7 +238,7 @@ export function TracePage() {
       </div>
       <p className="text-md text-ink-2">
         Traces are redacted before storage: keys, emails, card numbers and IBANs show as placeholders.{" "}
-        <Link to={`/runs/${runId}`} className="font-medium text-accent-ink underline-offset-4 hover:underline">
+        <Link to={`/demo/runs/${runId}`} className="font-medium text-accent-ink underline-offset-4 hover:underline">
           Back to all scenarios
         </Link>
       </p>

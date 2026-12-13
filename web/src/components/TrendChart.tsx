@@ -46,7 +46,7 @@ export function TrendChart({ points, currentId }: { points: HistoryPoint[]; curr
           return (
             <Link
               key={p.id}
-              to={`/runs/${p.id}`}
+              to={`/demo/runs/${p.id}`}
               aria-label={`${p.agent_version}: pass rate ${pct(p.stats.pass_rate)}, gate ${failed ? "failed" : "passed"}. Open run.`}
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}

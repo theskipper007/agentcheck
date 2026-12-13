@@ -63,7 +63,7 @@ export function RunPage() {
 
   return (
     <div className="space-y-6">
-      <Crumbs items={[{ to: "/", label: "Overview" }, { label: `${run.suite} · ${run.agent_version}` }]} />
+      <Crumbs items={[{ to: "/demo", label: "Overview" }, { label: `${run.suite} · ${run.agent_version}` }]} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">
@@ -78,7 +78,7 @@ export function RunPage() {
           <Badge status={gate?.passed === false ? "fail" : "pass"}>{gate?.passed === false ? "Gate failed" : "Gate passed"}</Badge>
           {gate?.baseline_run && (
             <Link
-              to={`/runs/${run.id}/compare`}
+              to={`/demo/runs/${run.id}/compare`}
               className="inline-flex h-11 items-center rounded-md border border-line bg-panel px-3 text-sm font-medium hover:border-line-strong sm:h-9"
             >
               Compare with baseline
@@ -120,7 +120,7 @@ export function RunPage() {
           caption={`Scenarios in run ${run.id}, ${tag === "all" ? "all tags" : `tag ${tag}`}`}
           rows={shown}
           rowKey={(r) => r.scenario_id}
-          rowHref={(r) => `/runs/${run.id}/s/${r.scenario_id}`}
+          rowHref={(r) => `/demo/runs/${run.id}/s/${r.scenario_id}`}
           initialSort={{ key: "pass", dir: "asc" }}
           empty={<EmptyState title="No scenarios with this tag" body="Pick another tag, or All." />}
           columns={[
@@ -130,7 +130,7 @@ export function RunPage() {
               sort: (r) => r.scenario_id,
               render: (r) => (
                 <div className="min-w-0">
-                  <Link to={`/runs/${run.id}/s/${r.scenario_id}`} className="tap font-medium hover:underline underline-offset-4">
+                  <Link to={`/demo/runs/${run.id}/s/${r.scenario_id}`} className="tap font-medium hover:underline underline-offset-4">
                     {r.title}
                   </Link>
                   <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-3">

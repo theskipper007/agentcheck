@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-function useTheme() {
+export function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "light");
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -35,7 +35,7 @@ function useTheme() {
   return [theme, toggle] as const;
 }
 
-function Mark() {
+export function Mark() {
   return (
     <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden>
       <rect width="32" height="32" rx="7" className="fill-ink" />
@@ -55,20 +55,20 @@ export function Shell({ children, latestRun }: { children: ReactNode; latestRun?
       </a>
       <header className="border-b border-line bg-panel px-4 sm:px-6 lg:px-8">
         <div className="wrap mx-auto flex h-14 max-w-[1216px] items-center gap-0.5 sm:gap-2">
-          <Link to="/" aria-label="AgentCheck overview" className="mr-1 -ml-1.5 flex h-11 min-w-11 items-center gap-2 rounded-md px-1.5 font-semibold hover:bg-sunken hover:text-accent-ink max-[359px]:hidden sm:mr-4">
+          <Link to="/" aria-label="AgentCheck home" className="mr-1 -ml-1.5 flex h-11 min-w-11 items-center gap-2 rounded-md px-1.5 font-semibold hover:bg-sunken hover:text-accent-ink max-[359px]:hidden sm:mr-4">
             <Mark />
             <span className="hidden sm:inline">AgentCheck</span>
           </Link>
           <nav aria-label="Main" className="flex items-center gap-1">
-            <NavLink to="/" end className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
+            <NavLink to="/demo" end className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
               Overview
             </NavLink>
             {latestRun && (
               <>
-                <NavLink to={`/runs/${latestRun}`} end className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
+                <NavLink to={`/demo/runs/${latestRun}`} end className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
                   Scenarios
                 </NavLink>
-                <NavLink to={`/runs/${latestRun}/compare`} className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
+                <NavLink to={`/demo/runs/${latestRun}/compare`} className={({ isActive }) => `${nav} ${isActive ? active : ""}`}>
                   Compare
                 </NavLink>
               </>

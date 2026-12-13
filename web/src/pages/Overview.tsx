@@ -126,10 +126,10 @@ export function Overview() {
           caption="Suites and their latest run"
           rows={suites}
           rowKey={(s) => s.suite}
-          rowHref={(s) => `/runs/${s.latest.id}`}
+          rowHref={(s) => `/demo/runs/${s.latest.id}`}
           initialSort={{ key: "suite", dir: "asc" }}
           columns={[
-            { key: "suite", header: "Suite", sort: (s) => s.suite, render: (s) => <Link className="tap font-medium hover:underline underline-offset-4" to={`/runs/${s.latest.id}`}>{s.suite}</Link> },
+            { key: "suite", header: "Suite", sort: (s) => s.suite, render: (s) => <Link className="tap font-medium hover:underline underline-offset-4" to={`/demo/runs/${s.latest.id}`}>{s.suite}</Link> },
             { key: "agent", header: "Agent", render: (s) => <span className="font-mono text-sm">{s.latest.agent_version}</span>, hideBelow: "sm" },
             { key: "pass", header: "Pass rate", align: "right", sort: (s) => s.latest.stats.pass_rate, render: (s) => <span className="num">{pct(s.latest.stats.pass_rate)}</span> },
             { key: "delta", header: "vs baseline", align: "right", sort: (s) => s.latest.gate?.pass_rate_delta_pts ?? 0, render: (s) => <span className="num">{pts(s.latest.gate?.pass_rate_delta_pts)}</span>, hideBelow: "sm" },
@@ -146,10 +146,10 @@ export function Overview() {
           caption="Every stored run of the suite"
           rows={main.history}
           rowKey={(h) => h.id}
-          rowHref={(h) => `/runs/${h.id}`}
+          rowHref={(h) => `/demo/runs/${h.id}`}
           initialSort={{ key: "started", dir: "desc" }}
           columns={[
-            { key: "version", header: "Agent", sort: (h) => h.agent_version, render: (h) => <Link className="tap font-mono text-sm font-medium hover:underline underline-offset-4" to={`/runs/${h.id}`}>{h.agent_version}</Link> },
+            { key: "version", header: "Agent", sort: (h) => h.agent_version, render: (h) => <Link className="tap font-mono text-sm font-medium hover:underline underline-offset-4" to={`/demo/runs/${h.id}`}>{h.agent_version}</Link> },
             { key: "started", header: "Started", sort: (h) => h.started_at, render: (h) => <span className="num text-ink-2">{when(h.started_at)}</span>, hideBelow: "md" },
             { key: "pass", header: "Pass rate", align: "right", sort: (h) => h.stats.pass_rate, render: (h) => <span className="num">{pct(h.stats.pass_rate)}</span> },
             { key: "passk", header: "pass^k", align: "right", sort: (h) => h.stats.pass_k, render: (h) => <span className="num">{pct(h.stats.pass_k, 0)}</span>, hideBelow: "sm" },

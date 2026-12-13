@@ -130,7 +130,7 @@ export function ErrorState({ message, what }: { message: string; what: string })
             ? "It may come from an older export. Go back to the overview to pick a run that exists."
             : `${message} Check the connection and reload the page.`}
         </p>
-        <Link to="/" className="mt-4 inline-block font-medium text-accent-ink underline-offset-4 hover:underline">
+        <Link to="/demo" className="mt-4 inline-block font-medium text-accent-ink underline-offset-4 hover:underline">
           Back to overview
         </Link>
       </div>
