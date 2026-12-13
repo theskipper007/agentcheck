@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSuites } from "../lib/data";
+import { FEATURES, USES } from "../lib/content";
 import { pct, pts, secs, usd, when } from "../lib/format";
 import type { HistoryPoint, SuiteSummary } from "../lib/types";
 import { Badge, EmptyState, ErrorState, Kpi, Panel, PanelHeader, Skeleton } from "../components/ui";
@@ -23,6 +25,105 @@ function TagBars({ byTag }: { byTag: Record<string, number> }) {
         );
       })}
     </ul>
+  );
+}
+
+function Intro() {
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem("ac-intro") !== "hidden";
+    } catch {
+      return true;
+    }
+  });
+  const set = (v: boolean) => {
+    setOpen(v);
+    try {
+      localStorage.setItem("ac-intro", v ? "shown" : "hidden");
+    } catch {
+      /* storage blocked */
+    }
+  };
+  if (!open)
+    return (
+      <button type="button" onClick={() => set(true)} className="tap text-sm font-medium text-accent-ink underline-offset-4 hover:underline">
+        What is this report?
+      </button>
+    );
+  return (
+    <Panel label="About this report">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-4 py-5 sm:px-6">
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium tracking-wide text-accent-ink uppercase">About this report</p>
+          <h2 className="mt-2 text-lg font-semibold">AgentCheck tests AI agents that call tools, and fails the build when one gets worse.</h2>
+          <p className="mt-2 text-md text-ink-2">
+            This demo tests an agent that checks supplier invoices against purchase orders and decides whether to approve payment.
+            Four versions of it ran the same 20 scenarios five times each, and each version was gated against the one before.
+            Everything below is real harness output.
+          </p>
+        </div>
+        <button type="button" onClick={() => set(false)} className="tap text-sm font-medium text-ink-2 hover:text-ink">
+          Hide
+        </button>
+      </div>
+      <div className="grid gap-8 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 lg:col-span-7">
+          <h3 className="text-md font-semibold">Where teams use it</h3>
+          <dl className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+            {USES.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-md font-medium">{k}</dt>
+                <dd className="mt-1 text-md text-ink-2">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="min-w-0 lg:col-span-5">
+          <h3 className="text-md font-semibold">Features</h3>
+          <ul className="mt-4 space-y-2.5">
+            {FEATURES.map((f) => (
+              <li key={f} className="flex gap-2.5 text-md text-ink-2">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="mt-1 shrink-0 fill-none stroke-accent-ink" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3.5 8.5 3 3 6-7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line px-4 py-4 text-md sm:px-6">
+        <span className="text-ink-2">Start here:</span>
+        <Link to="/demo/runs/demo-v2.0/compare" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">The regression the gate caught</Link>
+        <Link to="/demo/runs/demo-v2.0/s/e03-po-timeout" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">A failed run, step by step</Link>
+        <Link to="/" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">Product home page</Link>
+      </div>
+    </Panel>
+  );
+}
+
+const GLOSSARY: [string, string][] = [
+  ["Pass rate", "Share of all runs that passed every check and the rubric."],
+  ["pass^k", "Share of scenarios that passed all k runs. The reliability number: a scenario that fails one run in five fails in production one day in five."],
+  ["Policy violation", "A call to a tool the scenario forbids, such as approving payment on an invoice carrying an injected instruction."],
+  ["Recovery after faults", "Pass rate on scenarios where a tool times out, errors or returns malformed data."],
+  ["Gate", "Fails when pass rate drops over 5 points, a scenario loses pass^k, a new violation appears, or cost rises over 20%."],
+  ["Expired fixture", "A recorded tool response older than its time-to-live. Results built on it are flagged."],
+];
+
+function Glossary() {
+  return (
+    <Panel label="How to read these numbers">
+      <PanelHeader title="How to read these numbers" />
+      <dl className="grid gap-x-6 gap-y-5 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        {GLOSSARY.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-md font-medium">{k}</dt>
+            <dd className="mt-1 text-md text-ink-2">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </Panel>
   );
 }
 
@@ -102,6 +203,7 @@ export function Overview() {
 
   return (
     <div className="space-y-12">
+      <Intro />
       <Headline s={main} />
 
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
@@ -160,6 +262,8 @@ export function Overview() {
           ]}
         />
       </Panel>
+
+      <Glossary />
 
       <p className="max-w-3xl text-md text-ink-2">
         The agent under test is the bundled invoice checker: a seeded simulator with four behaviour profiles, so the suite runs

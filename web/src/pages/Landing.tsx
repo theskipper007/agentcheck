@@ -5,6 +5,7 @@ import { StatusIcon } from "../components/ui";
 import { useSuites } from "../lib/data";
 import { pct, usd } from "../lib/format";
 import type { HistoryPoint } from "../lib/types";
+import { FEATURES, USES } from "../lib/content";
 
 const REPO = "https://github.com/theskipper007/agentcheck";
 const DOC = (path: string) => `${REPO}/blob/main/${path}`;
@@ -270,6 +271,40 @@ function Traps({ byTag }: { byTag: Record<string, number> | null }) {
   );
 }
 
+function Uses() {
+  return (
+    <section id="uses" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="wrap mx-auto grid max-w-[1216px] gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 lg:col-span-7">
+          <Eyebrow>Where it fits</Eyebrow>
+          <h2 className="mt-3 text-[2rem] leading-tight font-semibold tracking-tight [text-wrap:balance] sm:text-[2.5rem]">For any team shipping an agent that touches real systems.</h2>
+          <dl className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2">
+            {USES.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-lg font-semibold">{k}</dt>
+                <dd className="mt-2 text-md text-ink-2">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="min-w-0 lg:col-span-5">
+          <h3 className="text-lg font-semibold">Features in v1</h3>
+          <ul className="mt-5 space-y-3">
+            {FEATURES.map((f) => (
+              <li key={f} className="flex gap-3 text-md text-ink-2">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="mt-1 shrink-0 fill-none stroke-accent-ink" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3.5 8.5 3 3 6-7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Production() {
   const icons: Record<string, ReactNode> = {
     Storage: <><ellipse cx="10" cy="5" rx="6" ry="2.5" /><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" /></>,
@@ -284,7 +319,7 @@ function Production() {
     ["Trust", "Judge-human agreement per rubric version, signed run records, RBAC."],
   ];
   return (
-    <section id="production" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="production" className="border-t border-line px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="wrap mx-auto grid max-w-[1216px] gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-5">
           <Eyebrow>Built to grow</Eyebrow>
@@ -300,7 +335,7 @@ function Production() {
         </div>
         <dl className="grid gap-px self-start overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:col-span-7">
           {items.map(([k, v]) => (
-            <div key={k} className="bg-bg p-6">
+            <div key={k} className="bg-panel p-6">
               <dt className="flex items-center gap-2.5 text-md font-semibold">
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="fill-none stroke-accent-ink" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   {icons[k]}
@@ -318,7 +353,7 @@ function Production() {
 
 function Closing() {
   return (
-    <section id="start" className="border-t border-line px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="start" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="wrap mx-auto grid max-w-[1216px] items-start gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-5">
           <h2 className="text-[2rem] leading-tight font-semibold tracking-tight [text-wrap:balance] sm:text-[2.5rem]">Run it in a minute. No API key.</h2>
@@ -369,6 +404,7 @@ export function Landing() {
           <nav aria-label="Main" className="hidden items-center md:flex">
             <a href="#how" className={nav}>How it works</a>
             <a href="#suite" className={nav}>Example suite</a>
+            <a href="#uses" className={nav}>Features</a>
             <a href={DOC("docs/ARCHITECTURE.md")} className={nav}>Docs</a>
             <a href={REPO} className={nav}>GitHub</a>
           </nav>
@@ -441,6 +477,7 @@ export function Landing() {
         <Story history={s ? s.history : null} />
         <How />
         <Traps byTag={s ? s.latest.stats.by_tag : null} />
+        <Uses />
         <Production />
         <Closing />
       </main>
