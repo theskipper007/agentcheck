@@ -84,7 +84,7 @@ def _first_failure(rows: list[ResultRow]) -> str | None:
             continue
         for c in r.checks:
             if not c["passed"]:
-                return f"{c['name']}: {c['detail']}".rstrip(": ")
+                return c["detail"] or f"failed: {c['name']}"
         if r.judge and not r.judge["passed"]:
             return f"judge: {r.judge['reason']}"
     return None

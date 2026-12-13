@@ -11,19 +11,19 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
-from .gate import compare
-from .metrics import scenario_stats
-from .spec import GateThresholds
+from .api_data import compare_payload, run_payload, scenario_payload, suites_payload
 from .store import SQLiteStore
 
 DB_PATH = Path(os.environ.get("AGENTCHECK_DB", "agentcheck.db"))
 WEB_DIR = Path(os.environ.get("AGENTCHECK_WEB", Path(__file__).resolve().parents[2] / "web" / "dist"))
 
 app = FastAPI(title="AgentCheck", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
        "script-src 'self'; connect-src 'self'; frame-ancestors 'self' https://huggingface.co")
@@ -53,20 +53,7 @@ def health() -> dict[str, str]:
 
 @app.get("/api/suites")
 def suites() -> list[dict[str, Any]]:
-    store = _store()
-    by_suite: dict[str, list] = {}
-    for m in store.list_runs():
-        by_suite.setdefault(m.suite, []).append(m)
-    out = []
-    for name, runs in by_suite.items():
-        latest = runs[0]
-        out.append({
-            "suite": name, "runs": len(runs), "latest": latest.model_dump(),
-            "history": [{"id": r.id, "label": r.label, "started_at": r.started_at,
-                         "pass_rate": r.stats.pass_rate, "pass_k": r.stats.pass_k,
-                         "gate_passed": (r.gate or {}).get("passed", True)} for r in reversed(runs)],
-        })
-    return out
+    return suites_payload(_store())
 
 
 @app.get("/api/runs")
@@ -76,36 +63,26 @@ def runs(suite: str | None = None) -> list[dict[str, Any]]:
 
 @app.get("/api/runs/{run_id}")
 def run(run_id: str) -> dict[str, Any]:
-    store = _store()
-    meta = store.get_run(run_id)
-    if meta is None:
+    data = run_payload(_store(), run_id)
+    if data is None:
         raise HTTPException(404, "run not found")
-    rows = store.get_rows(run_id)
-    return {"run": meta.model_dump(), "scenarios": [s.model_dump() for s in scenario_stats(rows)]}
+    return data
 
 
 @app.get("/api/runs/{run_id}/scenarios/{scenario_id}")
 def scenario(run_id: str, scenario_id: str) -> dict[str, Any]:
-    store = _store()
-    rows = [r for r in store.get_rows(run_id) if r.scenario_id == scenario_id]
-    if not rows:
+    data = scenario_payload(_store(), run_id, scenario_id)
+    if data is None:
         raise HTTPException(404, "scenario not found in run")
-    return {"stats": scenario_stats(rows)[0].model_dump(), "runs": [r.model_dump() for r in rows]}
+    return data
 
 
 @app.get("/api/compare")
 def compare_runs(head: str, base: str | None = None) -> dict[str, Any]:
-    store = _store()
-    head_meta = store.get_run(head)
-    if head_meta is None:
-        raise HTTPException(404, "head run not found")
-    base_id = base or (head_meta.gate or {}).get("baseline_run")
-    base_meta = store.get_run(base_id) if base_id else None
-    if base_meta is None:
-        raise HTTPException(404, "no baseline for this run")
-    gate = compare(head_meta.stats, scenario_stats(store.get_rows(head)), base_meta.stats,
-                   scenario_stats(store.get_rows(base_meta.id)), GateThresholds(), base_meta.id)
-    return {"head": head_meta.model_dump(), "base": base_meta.model_dump(), "gate": gate.model_dump()}
+    data = compare_payload(_store(), head, base)
+    if data is None:
+        raise HTTPException(404, "run or baseline not found")
+    return data
 
 
 @app.exception_handler(404)

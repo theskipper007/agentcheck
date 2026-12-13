@@ -71,7 +71,7 @@ async def run_suite(
             trace = Trace.model_validate(redact(trace.model_dump()))
             score = await score_run(sc, trace, judge, rubrics)
             warnings = [
-                f"{fx.path.name} expired {fx.expires_at.date()} (captured {fx.captured_at.date()})"
+                f"{fx.path.name} expired\u00a0{fx.expires_at.date()}, captured\u00a0{fx.captured_at.date()}"
                 for fx in backend.fixtures_used if fx.is_expired()
             ]
             row = ResultRow(

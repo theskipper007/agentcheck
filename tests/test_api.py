@@ -22,6 +22,7 @@ async def test_api_serves_runs_read_only(tmp_path, suite_path, monkeypatch):
 
     suites = c.get("/api/suites").json()
     assert suites[0]["suite"] == "invoice-checker" and suites[0]["runs"] == 2
+    assert suites[0]["history"][0]["agent_version"] == "v2.1"
     head = suites[0]["latest"]["id"]
     detail = c.get(f"/api/runs/{head}").json()
     assert len(detail["scenarios"]) == 4

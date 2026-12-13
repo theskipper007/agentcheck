@@ -129,6 +129,18 @@ def list_runs(suite: Annotated[str | None, typer.Option()] = None, db: DbOpt = D
 
 
 @app.command()
+def export(
+    out: Annotated[Path, typer.Argument(help="Folder for the static JSON")] = Path("web/public/data"),
+    db: DbOpt = DEFAULT_DB,
+) -> None:
+    """Export stored runs as static JSON for the web report."""
+    from .export import export_static
+
+    n = export_static(SQLiteStore(db, read_only=True), out)
+    console.print(f"wrote {n} files to {out}")
+
+
+@app.command()
 def serve(
     db: DbOpt = DEFAULT_DB,
     host: Annotated[str, typer.Option()] = "127.0.0.1",

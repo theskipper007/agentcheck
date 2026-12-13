@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* One neutral ramp, one accent, three status colours. Status colours only mean status. */
+:root {
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --sunken: #efefec;
+  --line: #e2e2de;
+  --line-strong: #cfcfca;
+  --ink: #18181b;
+  --ink-2: #4b4b52;
+  --ink-3: #64646c;
+  --accent: #0a7ea4;
+  --accent-soft: #e3f1f6;
+  --accent-ink: #086a88;
+  --pass: #166534;
+  --pass-soft: #e5f4ea;
+  --warn: #8a4b00;
+  --warn-soft: #fbf0df;
+  --fail: #b42318;
+  --fail-soft: #fbe9e7;
+  --focus: #0a7ea4;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #111113;
+  --panel: #18181b;
+  --sunken: #141416;
+  --line: #2a2a2f;
+  --line-strong: #3a3a40;
+  --ink: #ededef;
+  --ink-2: #c4c4ca;
+  --ink-3: #9d9da6;
+  --accent: #38a9c8;
+  --accent-soft: #15303a;
+  --accent-ink: #5cbcd6;
+  --pass: #5cc98a;
+  --pass-soft: #15291d;
+  --warn: #e3a64a;
+  --warn-soft: #2e2313;
+  --fail: #f08a80;
+  --fail-soft: #33191a;
+  --focus: #38a9c8;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-pass: var(--pass);
+  --color-pass-soft: var(--pass-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-fail: var(--fail);
+  --color-fail-soft: var(--fail-soft);
+  /* Type scale: 12 / 13 / 14 / 16 / 20 / 28 / 48 */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2.25rem;
+  --text-hero: 3rem;
+  --text-hero--line-height: 3.5rem;
+}
+
+html {
+  scrollbar-gutter: stable;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* A 44px tap target on small screens without changing the visual size. */
+.tap {
+  position: relative;
+}
+.tap::before {
+  content: "";
+  position: absolute;
+  inset: -14px -4px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

@@ -15,4 +15,5 @@ wheels/
 node_modules/
 web/dist/
 *.db
-!demo/agentcheck.db
+web/public/data/
+demo/
