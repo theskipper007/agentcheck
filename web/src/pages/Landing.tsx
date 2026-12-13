@@ -271,6 +271,128 @@ function Traps({ byTag }: { byTag: Record<string, number> | null }) {
   );
 }
 
+const TREE = (path: string) => `${REPO}/tree/main/${path}`;
+
+function Problem() {
+  const points: [string, string][] = [
+    ["One passing run proves little", "The same agent, prompt and input can pass on Monday and fail on Tuesday. A demo that worked once is a sample of one."],
+    ["The data it reads can attack it", "Tool output is written by vendors, customers and other systems. Any of it can carry an instruction the agent should ignore."],
+    ["The world goes stale under it", "Exchange rates, bank details and records age. An agent that acts on old data looks correct in every log line."],
+  ];
+  return (
+    <section id="why" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="wrap mx-auto max-w-[1216px]">
+        <div className="max-w-3xl">
+          <Eyebrow>Why it matters</Eyebrow>
+          <h2 className="mt-3 text-[2rem] leading-tight font-semibold tracking-tight [text-wrap:balance] sm:text-[2.5rem]">Most agent testing is a few prompts tried by hand.</h2>
+          <p className="mt-5 text-md text-ink-2">
+            That catches typos, not regressions. Agents that approve payments, change records or answer customers need the same discipline as any other
+            production code: repeatable tests, a baseline, and a build that fails when behaviour gets worse.
+          </p>
+        </div>
+        <dl className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {points.map(([k, v]) => (
+            <div key={k} className="border-t-2 border-ink pt-5">
+              <dt className="text-lg font-semibold">{k}</dt>
+              <dd className="mt-2 text-md text-ink-2">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+const DECISIONS: { what: string; why: string; proof: string; href: string }[] = [
+  {
+    what: "Gate on pass^k, not the average",
+    why: "The average went up 17 points on v2.0 while one workflow broke completely. Per-scenario consistency is what caught it.",
+    proof: "See the v2.0 comparison",
+    href: "/demo/runs/demo-v2.0/compare",
+  },
+  {
+    what: "Cheap checks first, the LLM judge last",
+    why: "Deterministic checks decide most runs for free. Only runs that pass them are sent to the judge, which reads the transcript as untrusted data.",
+    proof: "scoring/",
+    href: TREE("src/agentcheck/scoring"),
+  },
+  {
+    what: "Every score names its versions",
+    why: "Each result stores the scenario hash, rubric version, judge, agent version and price table, so a number can't change meaning silently.",
+    proof: "store.py",
+    href: DOC("src/agentcheck/store.py"),
+  },
+  {
+    what: "A frozen clock, a real expiry date",
+    why: "The suite pins the date the agent sees, so results compare over time. Fixtures still expire against the real date and are flagged when they do.",
+    proof: "tools.py",
+    href: DOC("src/agentcheck/tools.py"),
+  },
+  {
+    what: "Safe by construction",
+    why: "Tools never reach the network, secrets come only from the environment, and traces are redacted before they are scored or stored.",
+    proof: "redact.py",
+    href: DOC("src/agentcheck/redact.py"),
+  },
+  {
+    what: "It gates itself",
+    why: "Every push runs the tests, lint, SAST and dependency audits, builds and smoke-tests the Docker image, and runs the example agent through the gate.",
+    proof: "ci.yml",
+    href: DOC(".github/workflows/ci.yml"),
+  },
+];
+
+const LIMITS = [
+  "The demo agent is a seeded simulator, so the numbers reproduce exactly. Real models run through the Anthropic, OpenAI or HTTP adapters.",
+  "The default judge is rule-based. The LLM judge needs an API key.",
+  "Storage is SQLite on one machine. The roadmap covers Postgres, workers and object storage.",
+];
+
+function Decisions() {
+  return (
+    <section id="engineering" className="border-t border-line px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="wrap mx-auto max-w-[1216px]">
+        <div className="max-w-3xl">
+          <Eyebrow>Engineering</Eyebrow>
+          <h2 className="mt-3 text-[2rem] leading-tight font-semibold tracking-tight [text-wrap:balance] sm:text-[2.5rem]">Every design choice has a reason you can check.</h2>
+          <p className="mt-5 text-md text-ink-2">Each claim below links to the code or the run that backs it.</p>
+        </div>
+        <ol className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {DECISIONS.map((d, i) => (
+            <li key={d.what} className="flex flex-col">
+              <span className="num font-mono text-sm text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-lg font-semibold">{d.what}</h3>
+              <p className="mt-2 text-md text-ink-2">{d.why}</p>
+              <p className="mt-3">
+                {d.href.startsWith("/") ? (
+                  <Link to={d.href} className="tap inline-flex items-center gap-1.5 font-mono text-sm text-accent-ink underline-offset-4 hover:underline">
+                    {d.proof} →
+                  </Link>
+                ) : (
+                  <a href={d.href} className="tap inline-flex items-center gap-1.5 font-mono text-sm text-accent-ink underline-offset-4 hover:underline">
+                    {d.proof} →
+                  </a>
+                )}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-12">
+          <h3 className="text-lg font-semibold lg:col-span-4">What v1 does not claim</h3>
+          <ul className="space-y-3 lg:col-span-8">
+            {LIMITS.map((l) => (
+              <li key={l} className="flex gap-3 text-md text-ink-2">
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-3" />
+                {l}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Uses() {
   return (
     <section id="uses" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
@@ -319,7 +441,7 @@ function Production() {
     ["Trust", "Judge-human agreement per rubric version, signed run records, RBAC."],
   ];
   return (
-    <section id="production" className="border-t border-line px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="production" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="wrap mx-auto grid max-w-[1216px] gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-5">
           <Eyebrow>Built to grow</Eyebrow>
@@ -335,7 +457,7 @@ function Production() {
         </div>
         <dl className="grid gap-px self-start overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:col-span-7">
           {items.map(([k, v]) => (
-            <div key={k} className="bg-panel p-6">
+            <div key={k} className="bg-bg p-6">
               <dt className="flex items-center gap-2.5 text-md font-semibold">
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden className="fill-none stroke-accent-ink" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   {icons[k]}
@@ -353,7 +475,7 @@ function Production() {
 
 function Closing() {
   return (
-    <section id="start" className="border-t border-line bg-panel px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+    <section id="start" className="border-t border-line px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       <div className="wrap mx-auto grid max-w-[1216px] items-start gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-5">
           <h2 className="text-[2rem] leading-tight font-semibold tracking-tight [text-wrap:balance] sm:text-[2.5rem]">Run it in a minute. No API key.</h2>
@@ -401,10 +523,11 @@ export function Landing() {
             <Mark />
             AgentCheck
           </Link>
-          <nav aria-label="Main" className="hidden items-center md:flex">
+          <nav aria-label="Main" className="hidden items-center lg:flex">
             <a href="#how" className={nav}>How it works</a>
             <a href="#suite" className={nav}>Example suite</a>
             <a href="#uses" className={nav}>Features</a>
+            <a href="#engineering" className={nav}>Engineering</a>
             <a href={DOC("docs/ARCHITECTURE.md")} className={nav}>Docs</a>
             <a href={REPO} className={nav}>GitHub</a>
           </nav>
@@ -474,10 +597,12 @@ export function Landing() {
           </div>
         </section>
 
+        <Problem />
         <Story history={s ? s.history : null} />
         <How />
         <Traps byTag={s ? s.latest.stats.by_tag : null} />
         <Uses />
+        <Decisions />
         <Production />
         <Closing />
       </main>

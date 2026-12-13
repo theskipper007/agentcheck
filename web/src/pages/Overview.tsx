@@ -96,6 +96,7 @@ function Intro() {
         <span className="text-ink-2">Start here:</span>
         <Link to="/demo/runs/demo-v2.0/compare" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">The regression the gate caught</Link>
         <Link to="/demo/runs/demo-v2.0/s/e03-po-timeout" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">A failed run, step by step</Link>
+        <a href="/#engineering" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">Why it's built this way</a>
         <Link to="/" className="tap font-medium text-accent-ink underline-offset-4 hover:underline">Product home page</Link>
       </div>
     </Panel>
